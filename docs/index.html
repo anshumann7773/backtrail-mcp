@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtrail: ask a Python program why</title>
+<meta name="description" content="An MCP server that records a Python program, so an AI can follow a wrong value back to the line that caused it.">
+<meta property="og:title" content="Backtrail: ask a Python program why">
+<meta property="og:description" content="An MCP server that records a Python program, so an AI can follow a wrong value back to the line that caused it.">
+<meta property="og:image" content="https://anshumann7773.github.io/backtrail-mcp/share.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M27 23C24 4 9 4 5 23' fill='none' stroke='%23c4006a' stroke-width='3.5' stroke-dasharray='6 4'/%3E%3Ccircle cx='5' cy='24' r='4.5' fill='%23c4006a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root {
+  --ground: #f2f6f2; --wood: #d9e8d3; --contour: #b9cbb8; --ink: #17302b; --soft: #52695f; --path: #c4006a; --water: #1f6d9c; --on-path: #fff;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ground: #12241f; --wood: #1d3a31; --contour: #35564a; --ink: #e6f0e8; --soft: #9db5a8; --path: #ff74b8; --water: #7fc6ee; --on-path: #12241f; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 18px/1.55 Overpass, "Segoe UI", sans-serif; }
+a { color: var(--water); }
+code, pre { font-family: "Overpass Mono", ui-monospace, Menlo, monospace; font-size: .88em; font-variant-ligatures: none; font-feature-settings: "ccmp" 0; }
+:focus-visible { outline: 3px solid var(--water); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+header { padding: 44px 0 30px; position: relative; overflow: hidden; }
+header svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+header svg path { fill: none; stroke: var(--contour); stroke-width: 1.3; opacity: .6; }
+.top { display: flex; justify-content: space-between; align-items: baseline; }
+.top strong { font-size: 20px; }
+h1 { font-size: clamp(38px, 6.2vw, 68px); line-height: 1.04; font-weight: 700; letter-spacing: -.02em; margin: 52px 0 18px; max-width: 14ch; }
+.lead { font-size: 21px; max-width: 60ch; margin: 0; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.tabs button { font: inherit; font-size: 16px; font-weight: 700; padding: 8px 14px 6px; background: none; color: var(--ink); border: 2px solid var(--contour); border-radius: 3px; cursor: pointer; }
+.tabs button[aria-selected="true"] { border-color: var(--path); color: var(--path); }
+#story { max-width: 74ch; margin: 0 0 14px; min-height: 3.1em; }
+#trail { display: block; width: 100%; height: 560px; border: 2px solid var(--contour); border-radius: 4px; background: var(--ground); }
+
+section { padding: 54px 0 0; }
+h2 { font-size: 32px; line-height: 1.15; letter-spacing: -.01em; margin: 0 0 14px; max-width: 26ch; }
+section p { max-width: 68ch; margin: 0 0 14px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+pre { background: var(--wood); border-radius: 3px; padding: 14px 18px; margin: 0; overflow-x: auto; line-height: 1.6; }
+.two h3 { font-size: 17px; margin: 0 0 8px; }
+
+.bars { display: grid; grid-template-columns: max-content 1fr; gap: 12px 18px; align-items: center; margin: 22px 0 18px; max-width: 860px; }
+.bars dt { text-align: right; max-width: 22ch; line-height: 1.25; }
+.bars dd { margin: 0; height: 34px; display: flex; align-items: center; gap: 10px; }
+.bars dd i { display: block; height: 100%; background: var(--contour); border-radius: 0 3px 3px 0; }
+.bars dd.ours i { background: var(--path); }
+.bars b { font-size: 20px; white-space: nowrap; }
+.quiet { color: var(--soft); font-size: 16px; }
+dl.tools { display: grid; grid-template-columns: max-content 1fr; gap: 8px 22px; margin: 0; }
+dl.tools dd { margin: 0; }
+footer { padding: 60px 0 44px; color: var(--soft); font-size: 16px; }
+@media (max-width: 720px) {
+  .wrap { padding: 0 16px; }
+  .two { grid-template-columns: 1fr; }
+  h1 { margin-top: 34px; }
+  .bars { grid-template-columns: 1fr; gap: 4px; }
+  .bars dt { text-align: left; max-width: none; margin-top: 8px; }
+  dl.tools { grid-template-columns: 1fr; gap: 0; }
+  dl.tools dd { margin-bottom: 12px; }
+  #trail { border-radius: 0; }
+}
+</style>
+</head>
+<body>
+<header>
+  <svg aria-hidden="true" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 1200 420"><g id="contours"></g></svg>
+  <div class="wrap">
+    <div class="top"><strong>Backtrail</strong><a href="https://github.com/anshumann7773/backtrail-mcp">Code on GitHub</a></div>
+    <h1>Ask a Python program why</h1>
+    <p class="lead">When a test fails, you see where it ended, not where it went wrong. Backtrail records the whole run, and an AI such as Claude can then walk back from the wrong value to the line that caused it.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="Recorded programs">
+    <button role="tab" data-name="bakery" aria-selected="true">A bakery's bill</button>
+    <button role="tab" data-name="sphinx" aria-selected="false">A bug in Sphinx</button>
+    <button role="tab" data-name="astropy" aria-selected="false">A bug in Astropy</button>
+  </div>
+  <p id="story"></p>
+  <iframe id="trail" src="trail.html" title="The trail of the recorded program"></iframe>
+
+  <section>
+    <h2>What an MCP server is</h2>
+    <p>An AI model can only read and write text. The Model Context Protocol (MCP) is an open standard for giving it tools: a small program offers them, and any app that speaks MCP, such as Claude, VS Code or Cursor, can use them. Backtrail is such a program. What you see above is what it shows inside the app, next to the AI's answer.</p>
+  </section>
+
+  <section>
+    <h2>Seven questions about the past</h2>
+    <dl class="tools">
+      <dt><code>record</code></dt><dd>Run a test or a script once and keep everything it did.</dd>
+      <dt><code>why</code></dt><dd>Where did this value come from? Follows it through variables, objects, lists, calls and files.</dd>
+      <dt><code>why_not</code></dt><dd>Why did this line never run?</dd>
+      <dt><code>history</code></dt><dd>Which values did this variable have, and who set them?</dd>
+      <dt><code>find_value</code></dt><dd>Where did this strange number first appear?</dd>
+      <dt><code>look</code></dt><dd>Show one moment: the code, all variables, and who called.</dd>
+      <dt><code>compare</code></dt><dd>Where did a good and a bad run part?</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>How it can know</h2>
+    <p>While Python loads a file, Backtrail wraps its expressions in small calls that note the value and hand it on. The program does the same as before, and every value it touches ends up in a database, together with the statement that made it.</p>
+    <div class="two">
+      <div><h3>Your code</h3><pre>total += line.cost</pre></div>
+      <div><h3>What runs, simplified</h3><pre>step(41)
+total += note(line.cost)
+set("total", total)</pre></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Does it find real bugs?</h2>
+    <p>I recorded the failing tests of 100 real bugs from Django, SymPy, Matplotlib and other well-known projects. 91 could be measured. How often does the answer lead to a function that the maintainers changed in their fix?</p>
+    <dl class="bars">
+      <dt>Error message alone</dt><dd><i style="width:21%"></i><b>19 of 91</b></dd>
+      <dt>Backtrail, 12 steps</dt><dd class="ours"><i style="width:40%"></i><b>36 of 91</b></dd>
+      <dt>Backtrail, 50 steps</dt><dd class="ours"><i style="width:45%"></i><b>41 of 91</b></dd>
+    </dl>
+    <p>The first recording takes about ten times as long as the plain test. No AI took part, so this doesn't show how many more bugs an AI fixes. <a href="https://github.com/anshumann7773/backtrail-mcp#does-it-find-real-bugs">How I measured it</a></p>
+  </section>
+
+  <section>
+    <h2>Try it</h2>
+    <pre>claude mcp add backtrail -- uvx --from git+https://github.com/anshumann7773/backtrail-mcp backtrail</pre>
+    <p style="margin-top:14px">Then say: “Record <code>pytest tests/test_cart.py</code> with Backtrail and find out why it fails.” The <a href="https://github.com/anshumann7773/backtrail-mcp#install">README</a> has the lines for other apps.</p>
+  </section>
+</main>
+<footer class="wrap">Built by Anshuman Chavan. The code excerpts from <a href="https://github.com/sphinx-doc/sphinx">Sphinx</a> (BSD) and <a href="https://github.com/astropy/astropy">Astropy</a> (BSD) belong to their authors.</footer>
+<script>
+"use strict";
+const STORIES = {
+  bakery: "Leo buys three croissants for 1.80 each. The test expects 540 cents, the program says 1380. Press “Go back in time” until you see why.",
+  sphinx: "A real bug: “x1, x2 : array_like” describes two parameters, but Sphinx wrote them down as one. The trail leads to _parse_parameters_section, line 684, which the real fix changed.",
+  astropy: "A real bug: Astropy can't read a file with the line “read terr 1”. Go back twice: the pattern that finds commands only knows “READ” in capital letters. The real fix added re.IGNORECASE to exactly that line.",
+};
+const frame = document.getElementById("trail");
+const tabs = [...document.querySelectorAll(".tabs button")];
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const theme = () => (dark.matches ? "dark" : "light");
+let shown = "bakery", saved = {}, ready = false;
+
+const post = (message) => frame.contentWindow.postMessage({ jsonrpc: "2.0", ...message }, "*");
+async function load(name) { return (saved[name] ??= await (await fetch(`data/${name}.json`)).json()); }
+
+async function show(name) {
+  shown = name;
+  document.getElementById("story").textContent = STORIES[name];
+  for (const tab of tabs) tab.setAttribute("aria-selected", tab.dataset.name === name);
+  const { trail } = await load(name);
+  if (ready && shown === name) post({ method: "ui/notifications/tool-result", params: { structuredContent: trail } });
+}
+
+// The same messages that Claude and the trail view exchange.
+addEventListener("message", async ({ source, data: m }) => {
+  if (source !== frame.contentWindow || m?.jsonrpc !== "2.0") return;
+  if (m.method === "ui/initialize") post({ id: m.id, result: { protocolVersion: "2026-01-26", hostContext: { theme: theme() } } });
+  else if (m.method === "ui/notifications/initialized") { ready = true; show(shown); }
+  else if (m.method === "ui/notifications/size-changed") frame.style.height = Math.max(m.params.height, 420) + 4 + "px";
+  else if (m.method === "tools/call") {
+    const steps = (await load(shown)).more[m.params.arguments.step];
+    post({ id: m.id, result: steps ? { structuredContent: { steps } } : { isError: true } });
+  }
+});
+dark.addEventListener("change", () => post({ method: "ui/notifications/host-context-changed", params: { theme: theme() } }));
+for (const tab of tabs) tab.onclick = () => show(tab.dataset.name);
+document.getElementById("story").textContent = STORIES.bakery;
+
+// Contour lines of a hill in the corner.
+const lines = document.getElementById("contours");
+for (let ring = 1; ring < 13; ring++) {
+  let d = "";
+  for (let a = 0; a <= 72; a++) {
+    const t = (a / 72) * Math.PI * 2;
+    const r = ring * 34 * (1 + 0.16 * Math.sin(t * 3 + ring * 0.22) + 0.09 * Math.cos(t * 5 - ring * 0.3));
+    d += `${a ? "L" : "M"}${(1010 + r * 1.35 * Math.cos(t)).toFixed(1)} ${(170 + r * Math.sin(t)).toFixed(1)}`;
+  }
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", d + "Z");
+  lines.append(path);
+}
+</script>
+</body>
+</html>
