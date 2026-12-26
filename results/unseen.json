@@ -1,0 +1,3413 @@
+[
+ {
+  "bug": "astropy__astropy-14096",
+  "python": "3.9",
+  "plain_seconds": 1.23,
+  "recorded_seconds": 23.43,
+  "again_seconds": 19.24,
+  "same_error": true,
+  "statements": 795980,
+  "fix_functions": [
+   "astropy/coordinates/sky_coordinate.py:SkyCoord.__getattr__",
+   "astropy/coordinates/sky_coordinate.py:line 901"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "functions_run": 976,
+  "fix_ran": true
+ },
+ {
+  "bug": "astropy__astropy-14309",
+  "python": "3.9",
+  "plain_seconds": 1.02,
+  "recorded_seconds": 20.4,
+  "again_seconds": 16.38,
+  "same_error": true,
+  "statements": 752838,
+  "fix_functions": [
+   "astropy/io/fits/connect.py:is_fits"
+  ],
+  "traceback": {
+   "line": true,
+   "function": true,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 2
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 2
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 2
+  },
+  "functions_run": 942,
+  "fix_ran": true
+ },
+ {
+  "bug": "astropy__astropy-14369",
+  "python": "3.9",
+  "plain_seconds": 0.94,
+  "recorded_seconds": 22.45,
+  "again_seconds": 20.93,
+  "same_error": true,
+  "statements": 850034,
+  "fix_functions": [
+   "astropy/units/format/cds.py:CDS._make_parser",
+   "astropy/units/format/cds.py:p_division_of_units",
+   "astropy/units/format/cds_parsetab.py:line 20",
+   "astropy/units/format/cds_parsetab.py:line 21",
+   "astropy/units/format/cds_parsetab.py:line 22",
+   "astropy/units/format/cds_parsetab.py:line 23",
+   "astropy/units/format/cds_parsetab.py:line 31",
+   "astropy/units/format/cds_parsetab.py:line 32",
+   "astropy/units/format/cds_parsetab.py:line 41",
+   "astropy/units/format/cds_parsetab.py:line 42",
+   "astropy/units/format/cds_parsetab.py:line 43",
+   "astropy/units/format/cds_parsetab.py:line 44",
+   "astropy/units/format/cds_parsetab.py:line 45",
+   "astropy/units/format/cds_parsetab.py:line 46",
+   "astropy/units/format/cds_parsetab.py:line 47",
+   "astropy/units/format/cds_parsetab.py:line 48",
+   "astropy/units/format/cds_parsetab.py:line 49",
+   "astropy/units/format/cds_parsetab.py:line 50",
+   "astropy/units/format/cds_parsetab.py:line 51",
+   "astropy/units/format/cds_parsetab.py:line 52",
+   "astropy/units/format/cds_parsetab.py:line 53",
+   "astropy/units/format/cds_parsetab.py:line 54",
+   "astropy/units/format/cds_parsetab.py:line 55",
+   "astropy/units/format/cds_parsetab.py:line 56",
+   "astropy/units/format/cds_parsetab.py:line 57",
+   "astropy/units/format/cds_parsetab.py:line 58",
+   "astropy/units/format/cds_parsetab.py:line 59",
+   "astropy/units/format/cds_parsetab.py:line 60",
+   "astropy/units/format/cds_parsetab.py:line 61",
+   "astropy/units/format/cds_parsetab.py:line 62",
+   "astropy/units/format/cds_parsetab.py:line 63",
+   "astropy/units/format/cds_parsetab.py:line 64",
+   "astropy/units/format/cds_parsetab.py:line 65",
+   "astropy/units/format/cds_parsetab.py:line 66",
+   "astropy/units/format/cds_parsetab.py:line 67",
+   "astropy/units/format/cds_parsetab.py:line 68"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": false,
+   "function": true,
+   "functions": 12
+  },
+  "trail_50": {
+   "line": false,
+   "function": true,
+   "functions": 18
+  },
+  "functions_run": 678,
+  "fix_ran": true
+ },
+ {
+  "bug": "astropy__astropy-14995",
+  "python": "3.9",
+  "plain_seconds": 1.47,
+  "recorded_seconds": 25.61,
+  "again_seconds": 19.91,
+  "same_error": true,
+  "statements": 764315,
+  "fix_functions": [
+   "astropy/nddata/mixins/ndarithmetic.py:NDArithmeticMixin._arithmetic_mask"
+  ],
+  "traceback": {
+   "line": true,
+   "function": true,
+   "steps": 5
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 8
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 9
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 14
+  },
+  "functions_run": 964,
+  "fix_ran": true
+ },
+ {
+  "bug": "astropy__astropy-7671",
+  "python": "3.6",
+  "skipped": "Python older than 3.8"
+ },
+ {
+  "bug": "django__django-13925",
+  "python": "3.8",
+  "plain_seconds": 0.79,
+  "recorded_seconds": 5.97,
+  "again_seconds": 3.07,
+  "same_error": true,
+  "statements": 68286,
+  "fix_functions": [
+   "django/db/models/base.py:Model._check_default_pk"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 5
+  },
+  "trail_25": {
+   "line": false,
+   "function": true,
+   "functions": 13
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 20
+  },
+  "functions_run": 963,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-13964",
+  "python": "3.8",
+  "plain_seconds": 1.14,
+  "recorded_seconds": 17.34,
+  "again_seconds": 12.97,
+  "same_error": true,
+  "statements": 439856,
+  "fix_functions": [
+   "django/db/models/base.py:Model._prepare_related_fields_for_save"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 4
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 10
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 13
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 25
+  },
+  "functions_run": 1551,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-14089",
+  "python": "3.8",
+  "plain_seconds": 0.64,
+  "recorded_seconds": 6.7,
+  "again_seconds": 2.57,
+  "same_error": true,
+  "statements": 66427,
+  "fix_functions": [
+   "django/utils/datastructures.py:OrderedSet.__contains__",
+   "django/utils/datastructures.py:line 27"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "functions_run": 909,
+  "fix_ran": false
+ },
+ {
+  "bug": "django__django-14155",
+  "python": "3.8",
+  "plain_seconds": 0.67,
+  "recorded_seconds": 5.48,
+  "again_seconds": 1.99,
+  "same_error": true,
+  "statements": 67670,
+  "fix_functions": [
+   "django/urls/resolvers.py:ResolverMatch.__repr__"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 5
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 8
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 19
+  },
+  "functions_run": 980,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-14170",
+  "python": "3.8",
+  "plain_seconds": 0.82,
+  "recorded_seconds": 12.14,
+  "again_seconds": 6.99,
+  "same_error": true,
+  "statements": 331301,
+  "fix_functions": [
+   "django/db/backends/base/operations.py:BaseDatabaseOperations.year_lookup_bounds_for_date_field",
+   "django/db/backends/base/operations.py:BaseDatabaseOperations.year_lookup_bounds_for_datetime_field",
+   "django/db/models/lookups.py:YearLookup.year_lookup_bounds"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 5
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 13
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 19
+  },
+  "functions_run": 1617,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-14315",
+  "python": "3.8",
+  "plain_seconds": 0.72,
+  "recorded_seconds": 6.2,
+  "again_seconds": 2.7,
+  "same_error": true,
+  "statements": 98411,
+  "fix_functions": [
+   "django/db/backends/base/client.py:BaseDatabaseClient.runshell"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 8
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 16
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 20
+  },
+  "functions_run": 939,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-14349",
+  "python": "3.8",
+  "plain_seconds": 0.86,
+  "recorded_seconds": 5.91,
+  "again_seconds": 2.26,
+  "same_error": true,
+  "statements": 81293,
+  "fix_functions": [
+   "django/core/validators.py:URLValidator.__call__",
+   "django/core/validators.py:line 94",
+   "django/core/validators.py:line 95"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 9
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 18
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 21
+  },
+  "functions_run": 942,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-14493",
+  "python": "3.8",
+  "plain_seconds": 0.7,
+  "recorded_seconds": 6.3,
+  "again_seconds": 2.47,
+  "same_error": true,
+  "statements": 86292,
+  "fix_functions": [
+   "django/contrib/staticfiles/storage.py:HashedFilesMixin.post_process"
+  ],
+  "traceback": {
+   "line": false,
+   "function": true,
+   "steps": 8
+  },
+  "trail_12": {
+   "line": false,
+   "function": true,
+   "functions": 10
+  },
+  "trail_25": {
+   "line": false,
+   "function": true,
+   "functions": 11
+  },
+  "trail_50": {
+   "line": false,
+   "function": true,
+   "functions": 13
+  },
+  "functions_run": 1018,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-14534",
+  "python": "3.8",
+  "plain_seconds": 0.62,
+  "recorded_seconds": 5.42,
+  "again_seconds": 2.5,
+  "same_error": true,
+  "statements": 84081,
+  "fix_functions": [
+   "django/forms/boundfield.py:BoundWidget.id_for_label",
+   "django/forms/boundfield.py:line 281"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 12
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 16
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 24
+  },
+  "functions_run": 963,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-14580",
+  "python": "3.8",
+  "plain_seconds": 0.65,
+  "recorded_seconds": 6.55,
+  "again_seconds": 2.2,
+  "same_error": true,
+  "statements": 68304,
+  "fix_functions": [
+   "django/db/migrations/serializer.py:TypeSerializer.serialize"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": false,
+   "function": true,
+   "functions": 7
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 9
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 11
+  },
+  "functions_run": 934,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-14608",
+  "python": "3.8",
+  "plain_seconds": 0.67,
+  "recorded_seconds": 6.63,
+  "again_seconds": 2.29,
+  "same_error": true,
+  "statements": 84798,
+  "fix_functions": [
+   "django/forms/formsets.py:BaseFormSet.full_clean",
+   "django/forms/formsets.py:line 384"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 7
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 11
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 21
+  },
+  "functions_run": 995,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-14765",
+  "python": "3.8",
+  "plain_seconds": 0.66,
+  "recorded_seconds": 5.83,
+  "again_seconds": 2.05,
+  "same_error": true,
+  "statements": 67952,
+  "fix_functions": [
+   "django/db/migrations/state.py:ProjectState.__init__"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": true,
+   "functions": 2
+  },
+  "trail_25": {
+   "line": false,
+   "function": true,
+   "functions": 2
+  },
+  "trail_50": {
+   "line": false,
+   "function": true,
+   "functions": 2
+  },
+  "functions_run": 917,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-14771",
+  "python": "3.9",
+  "plain_seconds": 0.63,
+  "recorded_seconds": 5.48,
+  "again_seconds": 2.98,
+  "same_error": true,
+  "statements": 67091,
+  "fix_functions": [
+   "django/utils/autoreload.py:get_child_arguments"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 2
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 2
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 2
+  },
+  "functions_run": 926,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-15037",
+  "python": "3.9",
+  "plain_seconds": 0.87,
+  "recorded_seconds": 13.5,
+  "again_seconds": 8.5,
+  "same_error": true,
+  "statements": 405000,
+  "fix_functions": [
+   "django/core/management/commands/inspectdb.py:Command.handle_inspection"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "functions_run": 1594,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-15127",
+  "python": "3.9",
+  "plain_seconds": 0.66,
+  "recorded_seconds": 5.57,
+  "again_seconds": 2.06,
+  "same_error": true,
+  "statements": 66111,
+  "fix_functions": [
+   "django/contrib/messages/apps.py:line 1",
+   "django/contrib/messages/apps.py:line 2",
+   "django/contrib/messages/apps.py:line 4",
+   "django/contrib/messages/apps.py:line 5",
+   "django/contrib/messages/apps.py:line 7",
+   "django/contrib/messages/apps.py:line 8"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "functions_run": 953,
+  "fix_ran": false
+ },
+ {
+  "bug": "django__django-15161",
+  "python": "3.9",
+  "plain_seconds": 0.72,
+  "recorded_seconds": 12.57,
+  "again_seconds": 12.27,
+  "same_error": true,
+  "statements": 368266,
+  "fix_functions": [
+   "django/db/models/expressions.py:line 1054",
+   "django/db/models/expressions.py:line 1055",
+   "django/db/models/expressions.py:line 1227",
+   "django/db/models/expressions.py:line 1228",
+   "django/db/models/expressions.py:line 653",
+   "django/db/models/expressions.py:line 654",
+   "django/db/models/expressions.py:line 733",
+   "django/db/models/expressions.py:line 734",
+   "django/db/models/expressions.py:line 955",
+   "django/db/models/expressions.py:line 956",
+   "django/db/models/expressions.py:line 987",
+   "django/db/models/expressions.py:line 988"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 5
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 5
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 5
+  },
+  "functions_run": 1564,
+  "fix_ran": false
+ },
+ {
+  "bug": "django__django-15268",
+  "skipped": "no test name that can be run"
+ },
+ {
+  "bug": "django__django-15278",
+  "python": "3.9",
+  "plain_seconds": 0.73,
+  "recorded_seconds": 10.57,
+  "again_seconds": 5.99,
+  "same_error": true,
+  "statements": 257377,
+  "fix_functions": [
+   "django/db/backends/sqlite3/schema.py:DatabaseSchemaEditor.add_field"
+  ],
+  "traceback": {
+   "line": false,
+   "function": true,
+   "steps": 8
+  },
+  "trail_12": {
+   "line": false,
+   "function": true,
+   "functions": 12
+  },
+  "trail_25": {
+   "line": false,
+   "function": true,
+   "functions": 19
+  },
+  "trail_50": {
+   "line": false,
+   "function": true,
+   "functions": 25
+  },
+  "functions_run": 1560,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-15554",
+  "python": "3.9",
+  "plain_seconds": 1.01,
+  "recorded_seconds": 17.37,
+  "again_seconds": 9.7,
+  "same_error": true,
+  "statements": 367749,
+  "fix_functions": [
+   "django/db/models/sql/query.py:Query.build_filter",
+   "django/db/models/sql/query.py:Query.build_filtered_relation_q",
+   "django/db/models/sql/query.py:Query.join",
+   "django/db/models/sql/query.py:Query.setup_joins"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 9
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 16
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 18
+  },
+  "functions_run": 1616,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-15563",
+  "python": "3.9",
+  "plain_seconds": 0.8,
+  "recorded_seconds": 16.47,
+  "again_seconds": 14.17,
+  "same_error": true,
+  "statements": 592847,
+  "fix_functions": [
+   "django/db/models/sql/compiler.py:SQLUpdateCompiler.pre_sql_setup",
+   "django/db/models/sql/subqueries.py:UpdateQuery.get_related_updates"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 10
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 10
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 10
+  },
+  "functions_run": 1552,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-15569",
+  "python": "3.9",
+  "plain_seconds": 0.8,
+  "recorded_seconds": 7.95,
+  "again_seconds": 3.76,
+  "same_error": true,
+  "statements": 152694,
+  "fix_functions": [
+   "django/db/models/query_utils.py:RegisterLookupMixin._unregister_lookup",
+   "django/db/models/query_utils.py:line 220"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "functions_run": 1004,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-15629",
+  "skipped": "no test name that can be run"
+ },
+ {
+  "bug": "django__django-15741",
+  "python": "3.9",
+  "plain_seconds": 0.84,
+  "recorded_seconds": 9.62,
+  "again_seconds": 3.44,
+  "same_error": true,
+  "statements": 71896,
+  "fix_functions": [
+   "django/utils/formats.py:get_format"
+  ],
+  "traceback": {
+   "line": false,
+   "function": true,
+   "steps": 13
+  },
+  "trail_12": {
+   "line": false,
+   "function": true,
+   "functions": 15
+  },
+  "trail_25": {
+   "line": false,
+   "function": true,
+   "functions": 19
+  },
+  "trail_50": {
+   "line": false,
+   "function": true,
+   "functions": 26
+  },
+  "functions_run": 1063,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-15916",
+  "python": "3.9",
+  "plain_seconds": 1.27,
+  "recorded_seconds": 9.33,
+  "again_seconds": 3.81,
+  "same_error": true,
+  "statements": 171605,
+  "fix_functions": [
+   "django/forms/models.py:ModelFormMetaclass.__new__",
+   "django/forms/models.py:ModelFormOptions.__init__",
+   "django/forms/models.py:line 256",
+   "django/forms/models.py:modelform_factory"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 11
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 17
+  },
+  "functions_run": 1086,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-15957",
+  "python": "3.9",
+  "plain_seconds": 1.09,
+  "recorded_seconds": 19.07,
+  "again_seconds": 16.57,
+  "same_error": true,
+  "statements": 573302,
+  "fix_functions": [
+   "django/db/models/fields/related_descriptors.py:ManyRelatedManager.get_prefetch_queryset",
+   "django/db/models/fields/related_descriptors.py:RelatedManager.get_prefetch_queryset",
+   "django/db/models/fields/related_descriptors.py:line 67",
+   "django/db/models/fields/related_descriptors.py:line 68",
+   "django/db/models/fields/related_descriptors.py:line 69",
+   "django/db/models/fields/related_descriptors.py:line 83",
+   "django/db/models/fields/related_descriptors.py:line 84"
+  ],
+  "traceback": {
+   "line": true,
+   "function": true,
+   "steps": 9
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 13
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 18
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 25
+  },
+  "functions_run": 1633,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-15987",
+  "skipped": "no test name that can be run"
+ },
+ {
+  "bug": "django__django-16032",
+  "python": "3.9",
+  "plain_seconds": 1.12,
+  "recorded_seconds": 18.38,
+  "again_seconds": 12.26,
+  "same_error": true,
+  "statements": 386946,
+  "fix_functions": [
+   "django/db/models/fields/related_lookups.py:RelatedIn.get_prep_lookup",
+   "django/db/models/sql/query.py:Query.has_select_fields",
+   "django/db/models/sql/query.py:Query.set_values",
+   "django/db/models/sql/query.py:line 200",
+   "django/db/models/sql/query.py:line 201",
+   "django/db/models/sql/query.py:line 266",
+   "django/db/models/sql/query.py:line 271"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 9
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 13
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 16
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 22
+  },
+  "functions_run": 1629,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-16116",
+  "skipped": "no test name that can be run"
+ },
+ {
+  "bug": "django__django-16136",
+  "python": "3.9",
+  "plain_seconds": 0.7,
+  "recorded_seconds": 5.79,
+  "again_seconds": 2.54,
+  "same_error": true,
+  "statements": 70230,
+  "fix_functions": [
+   "django/views/generic/base.py:View.http_method_not_allowed",
+   "django/views/generic/base.py:line 152"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 10
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 17
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 30
+  },
+  "functions_run": 965,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-16255",
+  "python": "3.9",
+  "plain_seconds": 0.81,
+  "recorded_seconds": 10.8,
+  "again_seconds": 6.3,
+  "same_error": true,
+  "statements": 338898,
+  "fix_functions": [
+   "django/contrib/sitemaps/__init__.py:Sitemap.get_latest_lastmod"
+  ],
+  "traceback": {
+   "line": true,
+   "function": true,
+   "steps": 10
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 15
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 21
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 26
+  },
+  "functions_run": 1954,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-16429",
+  "python": "3.9",
+  "plain_seconds": 0.7,
+  "recorded_seconds": 10.88,
+  "again_seconds": 5.77,
+  "same_error": true,
+  "statements": 256895,
+  "fix_functions": [
+   "django/utils/timesince.py:timesince"
+  ],
+  "traceback": {
+   "line": false,
+   "function": true,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 3
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 6
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 21
+  },
+  "functions_run": 1605,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-16502",
+  "python": "3.11",
+  "plain_seconds": 0.74,
+  "recorded_seconds": 6.79,
+  "again_seconds": 2.4,
+  "same_error": true,
+  "statements": 71818,
+  "fix_functions": [
+   "django/core/servers/basehttp.py:ServerHandler.cleanup_headers",
+   "django/core/servers/basehttp.py:line 13",
+   "django/core/servers/basehttp.py:line 14",
+   "django/core/servers/basehttp.py:line 149",
+   "django/core/servers/basehttp.py:line 150"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "functions_run": 947,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-16642",
+  "skipped": "no test name that can be run"
+ },
+ {
+  "bug": "django__django-16667",
+  "python": "3.11",
+  "plain_seconds": 0.77,
+  "recorded_seconds": 8.09,
+  "again_seconds": 4.18,
+  "same_error": true,
+  "statements": 136755,
+  "fix_functions": [
+   "django/forms/widgets.py:SelectDateWidget.value_from_datadict"
+  ],
+  "traceback": {
+   "line": false,
+   "function": true,
+   "steps": 8
+  },
+  "trail_12": {
+   "line": false,
+   "function": true,
+   "functions": 13
+  },
+  "trail_25": {
+   "line": false,
+   "function": true,
+   "functions": 16
+  },
+  "trail_50": {
+   "line": false,
+   "function": true,
+   "functions": 18
+  },
+  "functions_run": 1162,
+  "fix_ran": true
+ },
+ {
+  "bug": "django__django-16877",
+  "python": "3.11",
+  "plain_seconds": 0.91,
+  "recorded_seconds": 7.99,
+  "again_seconds": 3.95,
+  "same_error": true,
+  "statements": 74085,
+  "fix_functions": [
+   "django/template/defaultfilters.py:line 446",
+   "django/template/defaultfilters.py:line 447"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 14
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 15
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 20
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 23
+  },
+  "functions_run": 1030,
+  "fix_ran": false
+ },
+ {
+  "bug": "matplotlib__matplotlib-13989",
+  "python": "3.7",
+  "skipped": "Python older than 3.8"
+ },
+ {
+  "bug": "matplotlib__matplotlib-14623",
+  "python": "3.8",
+  "plain_seconds": 3.7,
+  "recorded_seconds": 9.13,
+  "again_seconds": 4.8,
+  "same_error": true,
+  "statements": 265610,
+  "fix_functions": [
+   "lib/matplotlib/axes/_base.py:_AxesBase.set_xlim",
+   "lib/matplotlib/axes/_base.py:_AxesBase.set_ylim",
+   "lib/matplotlib/ticker.py:Locator.nonsingular",
+   "lib/matplotlib/ticker.py:line 1526"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": true,
+   "functions": 8
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 15
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 25
+  },
+  "functions_run": 741,
+  "fix_ran": true
+ },
+ {
+  "bug": "matplotlib__matplotlib-20488",
+  "python": "3.8",
+  "plain_seconds": 2.54,
+  "recorded_seconds": 7.88,
+  "again_seconds": 4.73,
+  "same_error": true,
+  "statements": 230690,
+  "fix_functions": [
+   "lib/matplotlib/image.py:_ImageBase._make_image"
+  ],
+  "traceback": {
+   "line": false,
+   "function": true,
+   "steps": 26
+  },
+  "trail_12": {
+   "line": false,
+   "function": true,
+   "functions": 24
+  },
+  "trail_25": {
+   "line": false,
+   "function": true,
+   "functions": 27
+  },
+  "trail_50": {
+   "line": false,
+   "function": true,
+   "functions": 34
+  },
+  "functions_run": 913,
+  "fix_ran": true
+ },
+ {
+  "bug": "matplotlib__matplotlib-20676",
+  "python": "3.8",
+  "plain_seconds": 3.71,
+  "recorded_seconds": 21.8,
+  "again_seconds": 10.49,
+  "same_error": true,
+  "statements": 586098,
+  "fix_functions": [
+   "lib/matplotlib/widgets.py:SpanSelector._setup_edge_handle"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 13
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 18
+  },
+  "functions_run": 987,
+  "fix_ran": true
+ },
+ {
+  "bug": "matplotlib__matplotlib-20826",
+  "python": "3.8",
+  "plain_seconds": 4.46,
+  "recorded_seconds": 35.84,
+  "again_seconds": 29.65,
+  "same_error": true,
+  "statements": 891967,
+  "fix_functions": [
+   "lib/matplotlib/axis.py:Axis.clear"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 3
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 5
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 7
+  },
+  "functions_run": 1012,
+  "fix_ran": true
+ },
+ {
+  "bug": "matplotlib__matplotlib-22719",
+  "python": "3.11",
+  "plain_seconds": 2.74,
+  "recorded_seconds": 12.87,
+  "again_seconds": 7.91,
+  "same_error": true,
+  "statements": 545597,
+  "fix_functions": [
+   "lib/matplotlib/category.py:StrCategoryConverter.convert",
+   "lib/matplotlib/category.py:UnitData.update"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 8
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 15
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 19
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 23
+  },
+  "functions_run": 749,
+  "fix_ran": true
+ },
+ {
+  "bug": "matplotlib__matplotlib-23314",
+  "python": "3.11",
+  "plain_seconds": 3.96,
+  "recorded_seconds": 17.39,
+  "again_seconds": 14.18,
+  "same_error": true,
+  "statements": 666882,
+  "fix_functions": [
+   "lib/mpl_toolkits/mplot3d/axes3d.py:Axes3D.draw"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 4
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 8
+  },
+  "functions_run": 999,
+  "fix_ran": true
+ },
+ {
+  "bug": "matplotlib__matplotlib-23476",
+  "python": "3.11",
+  "plain_seconds": 3.12,
+  "recorded_seconds": 11.78,
+  "again_seconds": 6.82,
+  "same_error": true,
+  "statements": 490543,
+  "fix_functions": [
+   "lib/matplotlib/figure.py:Figure.__getstate__"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "functions_run": 401,
+  "fix_ran": true
+ },
+ {
+  "bug": "matplotlib__matplotlib-24637",
+  "python": "3.11",
+  "plain_seconds": 4.47,
+  "recorded_seconds": 13.62,
+  "again_seconds": 9.11,
+  "same_error": true,
+  "statements": 570373,
+  "fix_functions": [
+   "lib/matplotlib/offsetbox.py:AnnotationBbox.draw",
+   "lib/matplotlib/offsetbox.py:line 1448"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "functions_run": 1134,
+  "fix_ran": true
+ },
+ {
+  "bug": "matplotlib__matplotlib-24970",
+  "python": "3.11",
+  "plain_seconds": 2.88,
+  "recorded_seconds": 12.1,
+  "again_seconds": 5.63,
+  "same_error": true,
+  "statements": 407022,
+  "fix_functions": [
+   "lib/matplotlib/colors.py:Colormap.__call__"
+  ],
+  "traceback": {
+   "line": false,
+   "function": true,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": false,
+   "function": true,
+   "functions": 5
+  },
+  "trail_25": {
+   "line": false,
+   "function": true,
+   "functions": 5
+  },
+  "trail_50": {
+   "line": false,
+   "function": true,
+   "functions": 5
+  },
+  "functions_run": 309,
+  "fix_ran": true
+ },
+ {
+  "bug": "matplotlib__matplotlib-25332",
+  "python": "3.11",
+  "plain_seconds": 7.95,
+  "recorded_seconds": 31.47,
+  "again_seconds": 31.01,
+  "same_error": true,
+  "statements": 873383,
+  "fix_functions": [
+   "lib/matplotlib/cbook.py:Grouper.__contains__",
+   "lib/matplotlib/cbook.py:line 790"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 4
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 4
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 4
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 4
+  },
+  "functions_run": 1169,
+  "fix_ran": true
+ },
+ {
+  "bug": "matplotlib__matplotlib-25775",
+  "python": "3.11",
+  "plain_seconds": 3.58,
+  "recorded_seconds": 16.96,
+  "again_seconds": 7.4,
+  "same_error": true,
+  "statements": 407011,
+  "fix_functions": [
+   "lib/matplotlib/text.py:Text.__init__",
+   "lib/matplotlib/text.py:Text._reset_visual_defaults",
+   "lib/matplotlib/text.py:Text.draw",
+   "lib/matplotlib/text.py:Text.update_from",
+   "lib/matplotlib/text.py:line 190",
+   "lib/matplotlib/text.py:line 311"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": true,
+   "functions": 2
+  },
+  "trail_25": {
+   "line": false,
+   "function": true,
+   "functions": 2
+  },
+  "trail_50": {
+   "line": false,
+   "function": true,
+   "functions": 2
+  },
+  "functions_run": 344,
+  "fix_ran": true
+ },
+ {
+  "bug": "matplotlib__matplotlib-26113",
+  "python": "3.11",
+  "plain_seconds": 3.73,
+  "recorded_seconds": 18.72,
+  "again_seconds": 11.32,
+  "same_error": true,
+  "statements": 736935,
+  "fix_functions": [
+   "lib/matplotlib/axes/_axes.py:Axes.hexbin"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 4
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 9
+  },
+  "functions_run": 1074,
+  "fix_ran": true
+ },
+ {
+  "bug": "matplotlib__matplotlib-26466",
+  "python": "3.11",
+  "plain_seconds": 4.99,
+  "recorded_seconds": 15.27,
+  "again_seconds": 11.72,
+  "same_error": true,
+  "statements": 634723,
+  "fix_functions": [
+   "lib/matplotlib/text.py:OffsetFrom.__call__",
+   "lib/matplotlib/text.py:OffsetFrom.__init__",
+   "lib/matplotlib/text.py:OffsetFrom._get_scale",
+   "lib/matplotlib/text.py:_AnnotationBase.__init__",
+   "lib/matplotlib/text.py:line 1416",
+   "lib/matplotlib/text.py:line 1451"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 4
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 9
+  },
+  "functions_run": 1034,
+  "fix_ran": true
+ },
+ {
+  "bug": "pydata__xarray-4687",
+  "python": "3.10",
+  "plain_seconds": 3.66,
+  "recorded_seconds": 5.08,
+  "again_seconds": 3.23,
+  "same_error": true,
+  "statements": 57079,
+  "fix_functions": [
+   "xarray/core/computation.py:where"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "functions_run": 272,
+  "fix_ran": false
+ },
+ {
+  "bug": "pydata__xarray-4695",
+  "python": "3.10",
+  "plain_seconds": 5.22,
+  "recorded_seconds": 6.24,
+  "again_seconds": 3.55,
+  "same_error": true,
+  "statements": 15627,
+  "fix_functions": [
+   "xarray/core/dataarray.py:_LocIndexer.__getitem__",
+   "xarray/core/dataarray.py:line 200"
+  ],
+  "traceback": {
+   "line": true,
+   "function": true,
+   "steps": 6
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 9
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 14
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 22
+  },
+  "functions_run": 301,
+  "fix_ran": true
+ },
+ {
+  "bug": "pydata__xarray-6938",
+  "python": "3.10",
+  "plain_seconds": 4.01,
+  "recorded_seconds": 6.32,
+  "again_seconds": 3.1,
+  "same_error": true,
+  "statements": 5382,
+  "fix_functions": [
+   "xarray/core/dataset.py:Dataset.swap_dims",
+   "xarray/core/variable.py:IndexVariable.level_names",
+   "xarray/core/variable.py:IndexVariable.name",
+   "xarray/core/variable.py:IndexVariable.name",
+   "xarray/core/variable.py:IndexVariable.to_index",
+   "xarray/core/variable.py:IndexVariable.to_index_variable",
+   "xarray/core/variable.py:Variable.to_base_variable",
+   "xarray/core/variable.py:Variable.to_index",
+   "xarray/core/variable.py:Variable.to_index_variable",
+   "xarray/core/variable.py:line 16",
+   "xarray/core/variable.py:line 17",
+   "xarray/core/variable.py:line 2885"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 3
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 3
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 3
+  },
+  "functions_run": 136,
+  "fix_ran": true
+ },
+ {
+  "bug": "pydata__xarray-7233",
+  "python": "3.10",
+  "plain_seconds": 2.24,
+  "recorded_seconds": 4.87,
+  "again_seconds": 2.77,
+  "same_error": true,
+  "statements": 10148,
+  "fix_functions": [
+   "xarray/core/rolling.py:Coarsen.construct"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 4
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 4
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 4
+  },
+  "functions_run": 252,
+  "fix_ran": true
+ },
+ {
+  "bug": "pylint-dev__pylint-4604",
+  "python": "3.9",
+  "plain_seconds": 0.78,
+  "recorded_seconds": 5.22,
+  "again_seconds": 3.96,
+  "same_error": true,
+  "statements": 103846,
+  "fix_functions": [
+   "pylint/checkers/variables.py:VariablesChecker._store_type_annotation_node",
+   "pylint/constants.py:line 13",
+   "pylint/constants.py:line 14",
+   "pylint/constants.py:line 3",
+   "pylint/constants.py:line 4"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "functions_run": 191,
+  "fix_ran": false
+ },
+ {
+  "bug": "pylint-dev__pylint-4661",
+  "python": "3.9",
+  "plain_seconds": 1.03,
+  "recorded_seconds": 5.3,
+  "again_seconds": 4.07,
+  "same_error": true,
+  "statements": 103997,
+  "fix_functions": [
+   "pylint/config/__init__.py:line 38",
+   "pylint/config/__init__.py:line 39",
+   "pylint/config/__init__.py:line 66",
+   "pylint/config/__init__.py:line 67"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "functions_run": 192,
+  "fix_ran": false
+ },
+ {
+  "bug": "pylint-dev__pylint-6903",
+  "python": "3.9",
+  "plain_seconds": 1.49,
+  "recorded_seconds": 4.09,
+  "again_seconds": 2.78,
+  "same_error": true,
+  "statements": 72367,
+  "fix_functions": [
+   "pylint/lint/run.py:_query_cpu"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 4
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 9
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 13
+  },
+  "functions_run": 289,
+  "fix_ran": true
+ },
+ {
+  "bug": "pylint-dev__pylint-7277",
+  "python": "3.9",
+  "plain_seconds": 0.95,
+  "recorded_seconds": 3.17,
+  "again_seconds": 2.36,
+  "same_error": true,
+  "statements": 38357,
+  "fix_functions": [
+   "pylint/__init__.py:modify_sys_path"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "functions_run": 259,
+  "fix_ran": true
+ },
+ {
+  "bug": "pylint-dev__pylint-8898",
+  "python": "3.9",
+  "plain_seconds": 0.79,
+  "recorded_seconds": 4.48,
+  "again_seconds": 3.12,
+  "same_error": true,
+  "statements": 89174,
+  "fix_functions": [
+   "pylint/config/argument.py:_regexp_csv_transfomer",
+   "pylint/utils/__init__.py:line 16",
+   "pylint/utils/__init__.py:line 17",
+   "pylint/utils/__init__.py:line 34",
+   "pylint/utils/__init__.py:line 35",
+   "pylint/utils/utils.py:_comment",
+   "pylint/utils/utils.py:line 25",
+   "pylint/utils/utils.py:line 255",
+   "pylint/utils/utils.py:line 26"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "functions_run": 289,
+  "fix_ran": true
+ },
+ {
+  "bug": "pytest-dev__pytest-5262",
+  "python": "3.9",
+  "plain_seconds": 0.4,
+  "recorded_seconds": 3.85,
+  "again_seconds": 2.3,
+  "same_error": true,
+  "statements": 94740,
+  "fix_functions": [
+   "src/_pytest/capture.py:EncodedFile.__getattr__",
+   "src/_pytest/capture.py:line 449"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "functions_run": 634,
+  "fix_ran": true
+ },
+ {
+  "bug": "pytest-dev__pytest-5787",
+  "python": "3.9",
+  "plain_seconds": 0.5,
+  "recorded_seconds": 4.75,
+  "again_seconds": 3.7,
+  "same_error": true,
+  "statements": 108486,
+  "fix_functions": [
+   "src/_pytest/reports.py:BaseReport._from_json",
+   "src/_pytest/reports.py:BaseReport._to_json",
+   "src/_pytest/reports.py:disassembled_report",
+   "src/_pytest/reports.py:line 203",
+   "src/_pytest/reports.py:line 263",
+   "src/_pytest/reports.py:line 427",
+   "src/_pytest/reports.py:line 5",
+   "src/_pytest/reports.py:line 6",
+   "src/_pytest/reports.py:pytest_report_from_serializable"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 3
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 11
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 17
+  },
+  "functions_run": 749,
+  "fix_ran": true
+ },
+ {
+  "bug": "pytest-dev__pytest-5809",
+  "python": "3.9",
+  "plain_seconds": 0.41,
+  "recorded_seconds": 2.38,
+  "again_seconds": 1.23,
+  "same_error": true,
+  "statements": 45503,
+  "fix_functions": [
+   "src/_pytest/pastebin.py:create_new_paste"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 6
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 6
+  },
+  "functions_run": 609,
+  "fix_ran": true
+ },
+ {
+  "bug": "pytest-dev__pytest-7324",
+  "python": "3.9",
+  "plain_seconds": 0.41,
+  "recorded_seconds": 3.33,
+  "again_seconds": 2.67,
+  "same_error": true,
+  "statements": 82142,
+  "fix_functions": [
+   "src/_pytest/mark/expression.py:MatcherAdapter.__getitem__",
+   "src/_pytest/mark/expression.py:expression",
+   "src/_pytest/mark/expression.py:line 129",
+   "src/_pytest/mark/expression.py:line 176",
+   "src/_pytest/mark/expression.py:not_expr"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 4
+  },
+  "trail_12": {
+   "line": false,
+   "function": true,
+   "functions": 8
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 11
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 11
+  },
+  "functions_run": 679,
+  "fix_ran": true
+ },
+ {
+  "bug": "pytest-dev__pytest-7432",
+  "python": "3.9",
+  "plain_seconds": 0.35,
+  "recorded_seconds": 4.07,
+  "again_seconds": 2.77,
+  "same_error": true,
+  "statements": 139841,
+  "fix_functions": [
+   "src/_pytest/skipping.py:pytest_runtest_makereport"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 5
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 8
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 8
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 16
+  },
+  "functions_run": 826,
+  "fix_ran": true
+ },
+ {
+  "bug": "pytest-dev__pytest-7490",
+  "python": "3.9",
+  "plain_seconds": 0.57,
+  "recorded_seconds": 3.92,
+  "again_seconds": 2.98,
+  "same_error": true,
+  "statements": 141959,
+  "fix_functions": [
+   "src/_pytest/skipping.py:line 245",
+   "src/_pytest/skipping.py:line 258",
+   "src/_pytest/skipping.py:line 259",
+   "src/_pytest/skipping.py:pytest_runtest_call",
+   "src/_pytest/skipping.py:pytest_runtest_setup"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 3
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 7
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 10
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 18
+  },
+  "functions_run": 812,
+  "fix_ran": true
+ },
+ {
+  "bug": "scikit-learn__scikit-learn-25973",
+  "python": "3.9",
+  "plain_seconds": 1.83,
+  "recorded_seconds": 7.18,
+  "again_seconds": 3.2,
+  "same_error": true,
+  "statements": 32805,
+  "fix_functions": [
+   "sklearn/feature_selection/_sequential.py:SequentialFeatureSelector._get_best_new_feature_score",
+   "sklearn/feature_selection/_sequential.py:SequentialFeatureSelector.fit",
+   "sklearn/feature_selection/_sequential.py:line 11",
+   "sklearn/feature_selection/_sequential.py:line 12",
+   "sklearn/feature_selection/_sequential.py:line 16",
+   "sklearn/feature_selection/_sequential.py:line 17"
+  ],
+  "traceback": {
+   "line": true,
+   "function": true,
+   "steps": 6
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 9
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 14
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 17
+  },
+  "functions_run": 366,
+  "fix_ran": true
+ },
+ {
+  "bug": "sphinx-doc__sphinx-10673",
+  "python": "3.9",
+  "plain_seconds": 0.72,
+  "recorded_seconds": 3.91,
+  "again_seconds": 1.69,
+  "same_error": true,
+  "statements": 42157,
+  "fix_functions": [
+   "sphinx/directives/other.py:TocTree.parse_content",
+   "sphinx/environment/adapters/toctree.py:TocTree.resolve",
+   "sphinx/environment/adapters/toctree.py:_entries_from_toctree",
+   "sphinx/environment/adapters/toctree.py:line 3",
+   "sphinx/environment/adapters/toctree.py:line 4",
+   "sphinx/environment/collectors/toctree.py:TocTreeCollector.assign_figure_numbers",
+   "sphinx/environment/collectors/toctree.py:_walk_doctree"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 4
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 13
+  },
+  "functions_run": 669,
+  "fix_ran": true
+ },
+ {
+  "bug": "sphinx-doc__sphinx-7748",
+  "python": "3.9",
+  "plain_seconds": 0.8,
+  "recorded_seconds": 5.09,
+  "again_seconds": 2.09,
+  "same_error": true,
+  "statements": 44233,
+  "fix_functions": [
+   "sphinx/ext/autodoc/__init__.py:DocstringSignatureMixin._find_signature",
+   "sphinx/ext/autodoc/__init__.py:DocstringSignatureMixin.format_signature",
+   "sphinx/ext/autodoc/__init__.py:DocstringSignatureMixin.get_doc",
+   "sphinx/ext/autodoc/__init__.py:FunctionDocumenter.format_signature",
+   "sphinx/ext/autodoc/__init__.py:line 1038",
+   "sphinx/ext/autodoc/__init__.py:line 1039",
+   "sphinx/ext/autodoc/__init__.py:line 1092"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "functions_run": 556,
+  "fix_ran": true
+ },
+ {
+  "bug": "sphinx-doc__sphinx-8269",
+  "python": "3.9",
+  "plain_seconds": 0.97,
+  "recorded_seconds": 4.95,
+  "again_seconds": 1.69,
+  "same_error": true,
+  "statements": 35386,
+  "fix_functions": [
+   "sphinx/builders/linkcheck.py:check_uri"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "functions_run": 606,
+  "fix_ran": true
+ },
+ {
+  "bug": "sphinx-doc__sphinx-8595",
+  "python": "3.9",
+  "plain_seconds": 0.81,
+  "recorded_seconds": 5.99,
+  "again_seconds": 2.31,
+  "same_error": true,
+  "statements": 39396,
+  "fix_functions": [
+   "sphinx/ext/autodoc/__init__.py:ModuleDocumenter.get_object_members"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "functions_run": 573,
+  "fix_ran": true
+ },
+ {
+  "bug": "sphinx-doc__sphinx-8621",
+  "python": "3.9",
+  "skipped": "no test name that can be run"
+ },
+ {
+  "bug": "sphinx-doc__sphinx-8638",
+  "python": "3.9",
+  "plain_seconds": 0.93,
+  "recorded_seconds": 4.9,
+  "again_seconds": 1.7,
+  "same_error": true,
+  "statements": 36679,
+  "fix_functions": [
+   "sphinx/domains/python.py:line 357",
+   "sphinx/domains/python.py:line 358"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 4
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 3
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 7
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 12
+  },
+  "functions_run": 575,
+  "fix_ran": false
+ },
+ {
+  "bug": "sphinx-doc__sphinx-8721",
+  "python": "3.9",
+  "plain_seconds": 0.95,
+  "recorded_seconds": 7.95,
+  "again_seconds": 5.1,
+  "same_error": true,
+  "skipped": "the test does not fail"
+ },
+ {
+  "bug": "sphinx-doc__sphinx-9367",
+  "python": "3.9",
+  "plain_seconds": 0.5,
+  "recorded_seconds": 1.41,
+  "again_seconds": 0.61,
+  "same_error": true,
+  "statements": 2730,
+  "fix_functions": [
+   "sphinx/pycode/ast.py:_UnparseVisitor.visit_Tuple",
+   "sphinx/pycode/ast.py:line 220"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 6
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 6
+  },
+  "functions_run": 84,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-12481",
+  "python": "3.9",
+  "plain_seconds": 1.01,
+  "recorded_seconds": 20.29,
+  "again_seconds": 13.36,
+  "same_error": true,
+  "statements": 788537,
+  "fix_functions": [
+   "sympy/combinatorics/permutations.py:Permutation.__new__"
+  ],
+  "traceback": {
+   "line": true,
+   "function": true,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 5
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 6
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 6
+  },
+  "functions_run": 632,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-13091",
+  "python": "3.9",
+  "plain_seconds": 0.82,
+  "recorded_seconds": 11.86,
+  "again_seconds": 4.35,
+  "same_error": true,
+  "statements": 253245,
+  "fix_functions": [
+   "sympy/core/basic.py:Basic.__eq__",
+   "sympy/core/basic.py:Basic.__ne__",
+   "sympy/core/basic.py:Basic._has_matcher",
+   "sympy/core/basic.py:line 1184",
+   "sympy/core/basic.py:line 333",
+   "sympy/core/exprtools.py:Factors.__ne__",
+   "sympy/core/exprtools.py:Term.__ne__",
+   "sympy/core/exprtools.py:line 801",
+   "sympy/core/exprtools.py:line 913",
+   "sympy/core/numbers.py:Float.__eq__",
+   "sympy/core/numbers.py:Float.__ge__",
+   "sympy/core/numbers.py:Float.__gt__",
+   "sympy/core/numbers.py:Float.__le__",
+   "sympy/core/numbers.py:Float.__lt__",
+   "sympy/core/numbers.py:Float.__ne__",
+   "sympy/core/numbers.py:Integer.__ne__",
+   "sympy/core/numbers.py:NumberSymbol.__eq__",
+   "sympy/core/numbers.py:NumberSymbol.__ne__",
+   "sympy/core/numbers.py:Rational.__eq__",
+   "sympy/core/numbers.py:Rational.__ge__",
+   "sympy/core/numbers.py:Rational.__gt__",
+   "sympy/core/numbers.py:Rational.__le__",
+   "sympy/core/numbers.py:Rational.__lt__",
+   "sympy/core/numbers.py:Rational.__ne__",
+   "sympy/core/numbers.py:line 1280",
+   "sympy/core/numbers.py:line 1738",
+   "sympy/core/numbers.py:line 2116",
+   "sympy/core/numbers.py:line 3352",
+   "sympy/geometry/entity.py:GeometryEntity.__ne__",
+   "sympy/geometry/entity.py:line 108",
+   "sympy/polys/domains/domain.py:Domain.__ne__",
+   "sympy/polys/domains/domain.py:line 347",
+   "sympy/polys/domains/expressiondomain.py:Expression.__ne__",
+   "sympy/polys/domains/expressiondomain.py:line 123",
+   "sympy/polys/domains/pythonrational.py:PythonRational.__ne__",
+   "sympy/polys/domains/pythonrational.py:line 252",
+   "sympy/polys/fields.py:FracElement.__ne__",
+   "sympy/polys/fields.py:FracField.__ne__",
+   "sympy/polys/fields.py:line 155",
+   "sympy/polys/fields.py:line 306",
+   "sympy/polys/monomials.py:Monomial.__ne__",
+   "sympy/polys/monomials.py:line 450",
+   "sympy/polys/polyclasses.py:ANP.__ge__",
+   "sympy/polys/polyclasses.py:ANP.__gt__",
+   "sympy/polys/polyclasses.py:ANP.__le__",
+   "sympy/polys/polyclasses.py:ANP.__lt__",
+   "sympy/polys/polyclasses.py:DMF.__ge__",
+   "sympy/polys/polyclasses.py:DMF.__gt__",
+   "sympy/polys/polyclasses.py:DMF.__le__",
+   "sympy/polys/polyclasses.py:DMF.__lt__",
+   "sympy/polys/polyclasses.py:DMP.__ge__",
+   "sympy/polys/polyclasses.py:DMP.__gt__",
+   "sympy/polys/polyclasses.py:DMP.__le__",
+   "sympy/polys/polyclasses.py:DMP.__lt__",
+   "sympy/polys/polyclasses.py:DMP.__ne__",
+   "sympy/polys/polyclasses.py:DMP.eq",
+   "sympy/polys/polyclasses.py:line 1004",
+   "sympy/polys/polyclasses.py:line 1022",
+   "sympy/polys/polyclasses.py:line 1026",
+   "sympy/polys/polyclasses.py:line 1030",
+   "sympy/polys/polyclasses.py:line 1034",
+   "sympy/polys/polyclasses.py:line 1469",
+   "sympy/polys/polyclasses.py:line 1473",
+   "sympy/polys/polyclasses.py:line 1477",
+   "sympy/polys/polyclasses.py:line 1481",
+   "sympy/polys/polyclasses.py:line 1734",
+   "sympy/polys/polyclasses.py:line 1738",
+   "sympy/polys/polyclasses.py:line 1742",
+   "sympy/polys/polyclasses.py:line 1746",
+   "sympy/polys/polytools.py:GroebnerBasis.__ne__",
+   "sympy/polys/polytools.py:Poly.__ne__",
+   "sympy/polys/polytools.py:Poly.eq",
+   "sympy/polys/polytools.py:line 4113",
+   "sympy/polys/polytools.py:line 6704",
+   "sympy/polys/rings.py:PolyElement.__ne__",
+   "sympy/polys/rings.py:PolyRing.__ne__",
+   "sympy/polys/rings.py:line 290",
+   "sympy/polys/rings.py:line 669",
+   "sympy/polys/rootoftools.py:ComplexRootOf._eval_Eq",
+   "sympy/tensor/array/ndim_array.py:NDimArray.__ne__",
+   "sympy/tensor/array/ndim_array.py:line 371",
+   "sympy/utilities/enumerative.py:PartComponent.__ne__",
+   "sympy/utilities/enumerative.py:line 133"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 2
+  },
+  "functions_run": 581,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-13551",
+  "python": "3.9",
+  "plain_seconds": 0.86,
+  "recorded_seconds": 19.47,
+  "again_seconds": 6.71,
+  "same_error": true,
+  "statements": 337813,
+  "fix_functions": [
+   "sympy/concrete/products.py:Product._eval_product"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 10
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 15
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 21
+  },
+  "functions_run": 826,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-13615",
+  "python": "3.9",
+  "plain_seconds": 0.89,
+  "recorded_seconds": 18.83,
+  "again_seconds": 9.78,
+  "same_error": true,
+  "statements": 606808,
+  "fix_functions": [
+   "sympy/sets/sets.py:Set._complement",
+   "sympy/sets/sets.py:line 221"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 8
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 9
+  },
+  "functions_run": 968,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-13852",
+  "python": "3.9",
+  "plain_seconds": 0.85,
+  "recorded_seconds": 15.38,
+  "again_seconds": 7.66,
+  "same_error": true,
+  "statements": 285161,
+  "fix_functions": [
+   "sympy/functions/special/zeta_functions.py:line 10",
+   "sympy/functions/special/zeta_functions.py:line 256",
+   "sympy/functions/special/zeta_functions.py:line 257",
+   "sympy/functions/special/zeta_functions.py:line 280",
+   "sympy/functions/special/zeta_functions.py:line 4",
+   "sympy/functions/special/zeta_functions.py:line 5",
+   "sympy/functions/special/zeta_functions.py:line 9",
+   "sympy/functions/special/zeta_functions.py:polylog._eval_expand_func",
+   "sympy/functions/special/zeta_functions.py:polylog.eval"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 9
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 14
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 21
+  },
+  "functions_run": 655,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-13974",
+  "python": "3.9",
+  "plain_seconds": 1.05,
+  "recorded_seconds": 33.05,
+  "again_seconds": 23.53,
+  "same_error": true,
+  "statements": 1129697,
+  "fix_functions": [
+   "sympy/physics/quantum/tensorproduct.py:line 20",
+   "sympy/physics/quantum/tensorproduct.py:line 21",
+   "sympy/physics/quantum/tensorproduct.py:line 346",
+   "sympy/physics/quantum/tensorproduct.py:line 347",
+   "sympy/physics/quantum/tensorproduct.py:tensor_product_simp",
+   "sympy/physics/quantum/tensorproduct.py:tensor_product_simp_Mul"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 8
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 13
+  },
+  "functions_run": 878,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-14711",
+  "python": "3.9",
+  "plain_seconds": 1.22,
+  "recorded_seconds": 31.56,
+  "again_seconds": 25.64,
+  "same_error": true,
+  "statements": 1034694,
+  "fix_functions": [
+   "sympy/physics/vector/vector.py:Vector.__add__"
+  ],
+  "traceback": {
+   "line": true,
+   "function": true,
+   "steps": 3
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 9
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 12
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 15
+  },
+  "functions_run": 919,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-14976",
+  "python": "3.9",
+  "plain_seconds": 0.97,
+  "recorded_seconds": 15.68,
+  "again_seconds": 6.01,
+  "same_error": true,
+  "statements": 309944,
+  "fix_functions": [
+   "sympy/printing/pycode.py:MpmathPrinter._print_uppergamma",
+   "sympy/printing/pycode.py:line 334"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 5
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 14
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 24
+  },
+  "functions_run": 664,
+  "fix_ran": false
+ },
+ {
+  "bug": "sympy__sympy-15345",
+  "python": "3.9",
+  "plain_seconds": 0.97,
+  "recorded_seconds": 25.46,
+  "again_seconds": 19.24,
+  "same_error": true,
+  "statements": 846199,
+  "fix_functions": [
+   "sympy/printing/mathematica.py:MCodePrinter._print_Integral",
+   "sympy/printing/mathematica.py:line 103",
+   "sympy/printing/mathematica.py:line 34",
+   "sympy/printing/mathematica.py:line 35"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 8
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 9
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 13
+  },
+  "functions_run": 884,
+  "fix_ran": false
+ },
+ {
+  "bug": "sympy__sympy-15809",
+  "python": "3.9",
+  "plain_seconds": 1.16,
+  "recorded_seconds": 31.31,
+  "again_seconds": 15.12,
+  "same_error": true,
+  "statements": 911378,
+  "fix_functions": [
+   "sympy/functions/elementary/miscellaneous.py:MinMaxBase.__new__"
+  ],
+  "traceback": {
+   "line": true,
+   "function": true,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 3
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 3
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 3
+  },
+  "functions_run": 842,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-15875",
+  "python": "3.9",
+  "plain_seconds": 1.0,
+  "recorded_seconds": 23.32,
+  "again_seconds": 13.39,
+  "same_error": true,
+  "statements": 876762,
+  "fix_functions": [
+   "sympy/core/add.py:Add._eval_is_zero"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": true,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": false,
+   "function": true,
+   "functions": 8
+  },
+  "trail_50": {
+   "line": false,
+   "function": true,
+   "functions": 11
+  },
+  "functions_run": 809,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-18211",
+  "python": "3.9",
+  "plain_seconds": 1.28,
+  "recorded_seconds": 51.44,
+  "again_seconds": 41.83,
+  "same_error": true,
+  "statements": 969834,
+  "fix_functions": [
+   "sympy/core/relational.py:Relational._eval_as_set",
+   "sympy/core/relational.py:line 396"
+  ],
+  "traceback": {
+   "line": true,
+   "function": true,
+   "steps": 3
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 7
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 11
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 17
+  },
+  "functions_run": 1444,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-19346",
+  "python": "3.9",
+  "plain_seconds": 1.28,
+  "recorded_seconds": 23.01,
+  "again_seconds": 11.37,
+  "same_error": true,
+  "statements": 634463,
+  "fix_functions": [
+   "sympy/printing/repr.py:ReprPrinter._print_MatrixBase",
+   "sympy/printing/repr.py:line 146"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 9
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 9
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 14
+  },
+  "functions_run": 715,
+  "fix_ran": false
+ },
+ {
+  "bug": "sympy__sympy-20154",
+  "python": "3.9",
+  "plain_seconds": 1.18,
+  "recorded_seconds": 21.27,
+  "again_seconds": 10.09,
+  "same_error": true,
+  "statements": 646794,
+  "fix_functions": [
+   "sympy/utilities/iterables.py:line 1848",
+   "sympy/utilities/iterables.py:partitions"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 1
+  },
+  "functions_run": 719,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-20428",
+  "python": "3.9",
+  "plain_seconds": 1.35,
+  "recorded_seconds": 24.99,
+  "again_seconds": 13.37,
+  "same_error": true,
+  "statements": 768557,
+  "fix_functions": [
+   "sympy/polys/domains/expressiondomain.py:Expression.__bool__",
+   "sympy/polys/domains/expressiondomain.py:line 124"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 8
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 10
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 16
+  },
+  "functions_run": 943,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-20590",
+  "python": "3.9",
+  "plain_seconds": 1.45,
+  "recorded_seconds": 28.26,
+  "again_seconds": 14.06,
+  "same_error": true,
+  "statements": 548781,
+  "fix_functions": [
+   "sympy/core/_print_helpers.py:line 19",
+   "sympy/core/_print_helpers.py:line 20"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 3
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 3
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 3
+  },
+  "functions_run": 652,
+  "fix_ran": false
+ },
+ {
+  "bug": "sympy__sympy-21596",
+  "python": "3.9",
+  "plain_seconds": 1.15,
+  "recorded_seconds": 28.44,
+  "again_seconds": 13.51,
+  "same_error": true,
+  "statements": 793755,
+  "fix_functions": [
+   "sympy/sets/handlers/intersection.py:intersection_sets",
+   "sympy/sets/handlers/intersection.py:line 8",
+   "sympy/sets/handlers/intersection.py:line 9"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 9
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 13
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 20
+  },
+  "functions_run": 1000,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-23824",
+  "python": "3.9",
+  "plain_seconds": 1.74,
+  "recorded_seconds": 58.02,
+  "again_seconds": 33.64,
+  "same_error": true,
+  "statements": 876206,
+  "fix_functions": [
+   "sympy/physics/hep/gamma_matrices.py:kahane_simplify"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 11
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 20
+  },
+  "functions_run": 1127,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-23950",
+  "python": "3.9",
+  "plain_seconds": 1.59,
+  "recorded_seconds": 37.24,
+  "again_seconds": 13.91,
+  "same_error": true,
+  "statements": 707563,
+  "fix_functions": [
+   "sympy/sets/contains.py:Contains.as_set",
+   "sympy/sets/contains.py:line 49"
+  ],
+  "traceback": {
+   "line": true,
+   "function": true,
+   "steps": 2
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 5
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 12
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 18
+  },
+  "functions_run": 798,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-24539",
+  "python": "3.9",
+  "plain_seconds": 1.44,
+  "recorded_seconds": 28.18,
+  "again_seconds": 15.35,
+  "same_error": true,
+  "statements": 745732,
+  "fix_functions": [
+   "sympy/polys/rings.py:PolyElement.as_expr"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 10
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 13
+  },
+  "functions_run": 848,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-24562",
+  "python": "3.9",
+  "plain_seconds": 1.47,
+  "recorded_seconds": 29.21,
+  "again_seconds": 15.82,
+  "same_error": true,
+  "statements": 545606,
+  "fix_functions": [
+   "sympy/core/numbers.py:Rational.__new__"
+  ],
+  "traceback": {
+   "line": false,
+   "function": true,
+   "steps": 5
+  },
+  "trail_12": {
+   "line": true,
+   "function": true,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": true,
+   "function": true,
+   "functions": 9
+  },
+  "trail_50": {
+   "line": true,
+   "function": true,
+   "functions": 12
+  },
+  "functions_run": 637,
+  "fix_ran": true
+ },
+ {
+  "bug": "sympy__sympy-24661",
+  "python": "3.9",
+  "plain_seconds": 1.06,
+  "recorded_seconds": 18.28,
+  "again_seconds": 6.07,
+  "same_error": true,
+  "statements": 300328,
+  "fix_functions": [
+   "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.flatten",
+   "sympy/parsing/sympy_parser.py:line 1121"
+  ],
+  "traceback": {
+   "line": false,
+   "function": false,
+   "steps": 1
+  },
+  "trail_12": {
+   "line": false,
+   "function": false,
+   "functions": 6
+  },
+  "trail_25": {
+   "line": false,
+   "function": false,
+   "functions": 12
+  },
+  "trail_50": {
+   "line": false,
+   "function": false,
+   "functions": 13
+  },
+  "functions_run": 639,
+  "fix_ran": false
+ }
+]
