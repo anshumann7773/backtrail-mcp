@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+import venv
 from pathlib import Path
 
 import pytest
@@ -79,6 +80,12 @@ async def test_every_question(client):
 async def test_mistakes_get_a_helpful_answer(client, tool, arguments, words):
     result = await client.call_tool(tool, arguments)
     assert result.is_error and words in result.content[0].text
+
+
+async def test_a_python_without_pytest(client, tmp_path):
+    venv.create(tmp_path / ".venv", with_pip=False)
+    result = await client.call_tool("record", {"command": "pytest", "project": str(tmp_path)})
+    assert result.is_error and "pytest is not installed for" in result.content[0].text
 
 
 async def test_a_program_that_never_ends(client, tmp_path):

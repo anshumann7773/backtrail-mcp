@@ -122,6 +122,12 @@ class Runs:
         if not self.path(run).stat().st_size:
             self.path(run).unlink()
             raise Unanswerable(f"The recorder could not start with {interpreter}:\n{text[-OUTPUT:]}")
+        if code and arguments[0] == "-m" and re.search(rf"No module named '?{re.escape(arguments[1])}'?$", text):
+            self.path(run).unlink()
+            raise Unanswerable(
+                f"{arguments[1]} is not installed for {interpreter}. "
+                "Pass the project's own Python as `python`, or create a .venv in the project."
+            )
         if len(text) > OUTPUT:
             text = "...\n" + text[-OUTPUT:]
         return Run(run, code, time.monotonic() - started, text)

@@ -84,7 +84,7 @@ I tuned the trail on 33 other bugs. A first pass over the 100 showed two mistake
 
 ## Install
 
-You need [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer for the server. The project you debug can use Python 3.8 or newer.
+You need [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer for the server. The project you debug can use Python 3.8 or newer. Backtrail runs it with the Python in its `.venv` or `venv` folder. If your environment is somewhere else, tell the AI where, because pytest and the other packages must be installed there.
 
 **Claude Code**
 
