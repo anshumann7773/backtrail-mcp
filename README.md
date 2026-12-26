@@ -140,6 +140,7 @@ flowchart LR
 - **Only your project is recorded.** A value that changes inside an installed package or a C extension shows up as "changed outside the recorded code".
 - **It is slower.** See the numbers above. Long loops fill the recording, which then drops its oldest part (after 3 million rows).
 - Functions that use `locals()`, `exec` or `eval` run, but are not recorded, because they would see the added names.
+- Code that looks at itself, such as a line-by-line debugger or a check of a function's local names, sees the added code. I also recorded test files from CPython 3.13 itself, and several of them gave a different result than without the recorder.
 - Child processes are not recorded, so tests that run in parallel must run in one process. It has not been tested on Windows.
 
 ## What was there before
