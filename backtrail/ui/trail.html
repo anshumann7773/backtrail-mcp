@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtrail</title>
+<style>
+/* FONTS */
+/* Colours of a walking map: pale ground, woodland, water, and a magenta path. */
+:root {
+  --ground: #f2f6f2;
+  --wood: #d9e8d3;
+  --contour: #b9cbb8;
+  --ink: #17302b;
+  --soft: #52695f;
+  --path: #c4006a;
+  --water: #1f6d9c;
+  --on-path: #ffffff;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --ground: #12241f;
+  --wood: #1d3a31;
+  --contour: #35564a;
+  --ink: #e6f0e8;
+  --soft: #9db5a8;
+  --path: #ff74b8;
+  --water: #7fc6ee;
+  --on-path: #12241f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+/* Code must look as it is written: no joined letters, no accents made of backticks. */
+code, .code, .value, .sheet, .message { font-variant-ligatures: none; font-feature-settings: "ccmp" 0; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 15px/1.45 Overpass, "Segoe UI", sans-serif;
+}
+main { padding: 18px 20px 20px; max-width: 1060px; margin: 0 auto; }
+h1 { font-size: 22px; line-height: 1.2; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+.message { margin: 4px 0 0; color: var(--soft); font: 400 13px/1.5 "Overpass Mono", ui-monospace, Menlo, monospace; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+code, .code, .value { font-family: "Overpass Mono", ui-monospace, Menlo, monospace; }
+
+/* The way back through time */
+.profile { margin: 10px 0 0; }
+.profile svg { display: block; width: 100%; overflow: visible; }
+.axis { stroke: var(--contour); stroke-width: 2; }
+.leg { fill: none; stroke: var(--contour); stroke-width: 1.5; }
+.leg.walked { stroke: var(--path); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.stop { cursor: pointer; }
+.stop circle { fill: var(--ground); stroke: var(--soft); stroke-width: 2; }
+.stop:hover circle, .stop:focus-visible circle { stroke: var(--path); }
+.stop.seen circle { fill: var(--path); stroke: var(--path); }
+.stop:focus { outline: none; }
+.stop:focus-visible circle { stroke-width: 4; }
+#walker { fill: var(--path); stroke: var(--ground); stroke-width: 3; pointer-events: none; }
+.ends { display: flex; justify-content: space-between; color: var(--soft); font-size: 13px; margin-top: 2px; }
+
+/* One moment */
+.where { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; margin: 16px 0 8px; }
+.where strong { overflow-wrap: anywhere; min-width: 0; font-size: 17px; }
+.where span { color: var(--soft); }
+.sheet { font-family: "Overpass Mono", ui-monospace, Menlo, monospace; background: var(--wood); border-radius: 3px; overflow-x: auto; padding: 10px 0 12px; }
+.line { display: grid; grid-template-columns: 52px 1fr; width: max-content; min-width: 100%; font-size: 14px; line-height: 22px; white-space: pre; }
+.line .number { color: var(--soft); text-align: right; padding-right: 14px; user-select: none; }
+.line.quiet .text { opacity: .62; }
+.line.now { background: var(--ground); font-weight: 600; }
+.line .text { padding-right: 20px; }
+.keyword { color: var(--water); }
+.string { color: var(--soft); }
+/* Values stand under the code that they belong to. */
+.notes { position: relative; background: var(--ground); font-size: 14px; line-height: 22px; }
+.notes .number { height: 100%; }
+.note { position: absolute; white-space: pre; height: 24px; }
+.under { position: absolute; top: 0; height: 4px; border: solid var(--path); border-width: 0 0 2px; }
+.under.plain { border-color: var(--contour); }
+.stem { position: absolute; width: 0; border-left: 1px solid var(--contour); }
+.value { font-size: 13px; font-weight: 600; line-height: 22px; border-radius: 3px; padding: 0 6px; max-width: 44ch; overflow: hidden; text-overflow: ellipsis; white-space: pre; background: var(--wood); color: var(--ink); border: 0; text-align: left; }
+button.value { background: var(--path); color: var(--on-path); cursor: pointer; }
+button.value:hover { text-decoration: underline; }
+button.value:disabled { opacity: .6; cursor: wait; }
+
+.said { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.said li { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 2px 10px; align-items: baseline; }
+.said p { margin: 0; color: var(--soft); overflow-wrap: anywhere; }
+.said code { font-size: 13px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+.controls button { font: inherit; font-weight: 700; border-radius: 3px; padding: 7px 14px 6px; border: 2px solid var(--path); background: transparent; color: var(--path); cursor: pointer; }
+.controls button.main { background: var(--path); color: var(--on-path); }
+.controls button:disabled { border-color: var(--contour); background: transparent; color: var(--soft); cursor: default; }
+.controls p { margin: 0; color: var(--soft); }
+:focus-visible { outline: 3px solid var(--water); outline-offset: 2px; }
+@media (max-width: 560px) {
+  main { padding: 14px 12px 16px; }
+  .line { grid-template-columns: 38px 1fr; font-size: 13px; }
+  .line .number { padding-right: 9px; }
+}
+</style>
+</head>
+<body>
+<main id="app" hidden>
+  <h1 id="title"></h1>
+  <p class="message" id="message"></p>
+  <div class="profile"><svg id="profile" role="group" aria-label="The steps of this trail in the order they happened"></svg>
+    <div class="ends"><span>earlier</span><span id="end"></span></div></div>
+  <section aria-live="polite">
+    <div class="where"><strong id="function"></strong><span id="place"></span><span id="gave"></span></div>
+    <div class="sheet" id="sheet" tabindex="0" aria-label="Code with its values"></div>
+    <ul class="said" id="said"></ul>
+  </section>
+  <div class="controls">
+    <button class="main" id="back">Go back in time</button>
+    <button id="return">Return</button>
+    <p id="hint"></p>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const KEYWORDS = /(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(def|class|return|if|elif|else|for|while|in|not|and|or|is|None|True|False|import|from|raise|assert|with|as|try|except|finally|lambda|yield|await|async|del|pass|break|continue|global|nonlocal)\b/g;
+
+const EMPTY = /^(\[\]|\{\}|\(\)|''|set\(\)|None)$/;  // rarely what went wrong
+
+let data = null;
+let path = [];   // ids of the visited steps, the newest last
+let steps = new Map();
+
+function show(result) {
+  data = result;
+  steps = new Map(data.steps.map((s) => [s.id, s]));
+  path = [data.steps[0].id];
+  $("app").hidden = false;
+  render();
+}
+
+// ---- drawing --------------------------------------------------------------
+
+const current = () => steps.get(path[path.length - 1]);
+
+/** The value that most likely leads to the cause: the first one whose step we have, else one that the server can look up. */
+function next(step) {
+  const order = data.steps.map((s) => s.id);
+  const open = step.used.filter((u) => u.step && !path.includes(u.step));
+  const known = open.filter((u) => steps.has(u.step)).sort((a, b) => order.indexOf(a.step) - order.indexOf(b.step));
+  const best = [...known, ...open].sort((a, b) => EMPTY.test(a.value) - EMPTY.test(b.value));
+  const because = step.because && !path.includes(step.because.step) ? step.because : null;
+  // For `raise ValueError(...)` the condition matters more than the words of the message.
+  if (because && because.value !== "called" && /^raise ./.test(step.code)) return because.step;
+  return best[0]?.step ?? because?.step ?? null;
+}
+
+/** `test_total[bread]` for "tests/test_cart.py::TestCart::test_total[bread]" */
+function testName(id) {
+  const [name, ...rest] = id.split("[");
+  return name.split("::").pop().split(".").pop() + (rest.length ? "[" + rest.join("[") : "");
+}
+
+function render(from) {
+  const step = current();
+  $("title").textContent = data.test ? `${testName(data.test)} failed. Why?` : data.error ? "The program failed. Why?" : data.title;
+  $("message").textContent = data.error || "";
+  $("function").textContent = step.function === "<module>" ? "top of the file" : step.function;
+  $("place").textContent = `${step.file}, line ${step.line}`;
+  $("gave").textContent = `step ${step.id.toLocaleString("en")} of ${data.last.toLocaleString("en")}`;
+  $("end").textContent = data.error ? "failure" : "later";
+  drawProfile(from);
+  drawCode(step);
+  drawRest(step);
+  const target = next(step);
+  $("back").disabled = target === null;
+  $("back").onclick = () => follow(target, $("back"));
+  $("return").disabled = path.length < 2;
+  $("return").onclick = () => { const left = path.pop(); render(left); report(); };
+  $("hint").textContent = target === null && path.length > 1 ? "This is where the trail begins." : path.length === 1 ? "Or pick a value to follow it." : "";
+  report();
+}
+
+function go(id) {
+  const from = path[path.length - 1];
+  const before = path.indexOf(id);
+  if (before >= 0) path.length = before + 1; else path.push(id);
+  render(from);
+}
+
+function svg(name, attributes, parent) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  parent?.append(node);
+  return node;
+}
+
+function drawProfile(from) {
+  const box = $("profile");
+  const width = Math.max(260, box.clientWidth || 700);
+  // The failing line started before the calls it made, but it is where the story ends.
+  const end = data.steps[0].id;
+  const ordered = [...steps.keys()].sort((a, b) => (a === end) - (b === end) || a - b);
+  const gap = ordered.length > 1 ? (width - 24) / (ordered.length - 1) : 0;
+  const x = new Map(ordered.map((id, i) => [id, ordered.length > 1 ? 12 + i * gap : width - 12]));
+  const base = 74;
+  const arc = (a, b) => {
+    const [left, right] = [x.get(a), x.get(b)].sort((p, q) => p - q);
+    const height = Math.min(62, 14 + (right - left) * 0.28);
+    return `M${right} ${base} C${right - (right - left) * 0.15} ${base - height * 1.3} ${left + (right - left) * 0.15} ${base - height * 1.3} ${left} ${base}`;
+  };
+  box.replaceChildren();
+  box.setAttribute("viewBox", `0 0 ${width} 86`);
+  box.setAttribute("height", 86);
+  svg("line", { x1: 0, x2: width, y1: base, y2: base, class: "axis" }, box);
+  for (const step of steps.values())
+    for (const used of step.used)
+      if (used.step && used.step !== step.id && steps.has(used.step)) svg("path", { d: arc(used.step, step.id), class: "leg" }, box);
+  for (let i = 1; i < path.length; i++) svg("path", { d: arc(path[i], path[i - 1]), class: "leg walked" }, box);
+  for (const id of ordered) {
+    const step = steps.get(id);
+    const stop = svg("g", { class: "stop" + (path.includes(id) ? " seen" : ""), tabindex: 0, role: "button" }, box);
+    svg("rect", { x: x.get(id) - Math.max(5, Math.min(gap / 2, 14)), y: base - 14, width: Math.max(10, Math.min(gap, 28)), height: 26, fill: "transparent" }, stop);
+    svg("circle", { cx: x.get(id), cy: base, r: Math.min(5, Math.max(3, gap / 3)) }, stop);
+    svg("title", {}, stop).textContent = `${step.function}: ${step.code}`;
+    stop.setAttribute("aria-label", `${step.function}, ${step.file} line ${step.line}`);
+    stop.onclick = () => go(id);
+    stop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(id); } };
+  }
+  const here = path[path.length - 1];
+  const walker = svg("circle", { id: "walker", r: 9, cx: x.get(here), cy: base }, box);
+  if (!from || !steps.has(from) || from === here || calm.matches) return;
+  // Walk along the arc from the old step to the new one.
+  const way = svg("path", { d: arc(here, from), fill: "none" }, box);
+  const length = way.getTotalLength();
+  const backwards = x.get(here) < x.get(from);
+  const start = performance.now();
+  const walk = (now) => {
+    const t = Math.min(1, Math.max(0, (now - start) / 480));
+    const eased = 1 - Math.pow(1 - t, 3);
+    const point = way.getPointAtLength(length * (backwards ? eased : 1 - eased));
+    walker.setAttribute("cx", point.x);
+    walker.setAttribute("cy", point.y);
+    if (t < 1 && walker.isConnected) requestAnimationFrame(walk); else way.remove();
+  };
+  requestAnimationFrame(walk);
+}
+
+function element(name, className, text) {
+  const node = document.createElement(name);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function coloured(text) {
+  const out = element("span", "text");
+  let at = 0;
+  for (const match of text.matchAll(KEYWORDS)) {
+    out.append(text.slice(at, match.index), element("span", match[3] ? "keyword" : "string", match[0]));
+    at = match.index + match[0].length;
+  }
+  out.append(text.slice(at) || (text ? "" : " "));
+  return out;
+}
+
+/** Where an expression stands in a line; -1 if it is only part of a longer name. */
+function find(line, text, from = 0) {
+  for (let at = line.indexOf(text, from); at >= 0; at = line.indexOf(text, at + 1)) {
+    const before = line[at - 1] ?? " ", after = line[at + text.length] ?? " ";
+    if (!/[\w.]/.test(before) && !(/\w$/.test(text) && /\w/.test(after))) return at;
+  }
+  return -1;
+}
+
+let placed = new Set();
+
+function drawCode(step) {
+  const sheet = $("sheet");
+  sheet.replaceChildren();
+  placed = new Set();
+  const inside = (n) => n >= step.line && n <= step.last;
+  const indent = Math.min(...step.lines.filter(([, t]) => t.trim()).map(([, t]) => t.length - t.trimStart().length));
+  for (const [number, raw] of step.lines) {
+    const text = raw.slice(indent).replaceAll("\t", " ");
+    const row = element("div", "line " + (inside(number) ? "now" : "quiet"));
+    row.append(element("span", "number", number), coloured(text));
+    sheet.append(row);
+    if (inside(number)) annotate(sheet, step, text);
+  }
+}
+
+/** Write the values under their expressions, like a compiler marks an error. */
+function annotate(sheet, step, text) {
+  const marks = [];
+  // In `line = line.strip()` the first `line` is the new value and the second the old one.
+  const right = /^[\w\s.,]+ = /.exec(text)?.[0].length ?? 0;
+  const add = (key, name, value, target) => {
+    const at = placed.has(key) ? -1 : find(text, name, target ? right : 0);
+    if (at < 0) return;
+    placed.add(key);
+    marks.push({ at, name, value, target });
+  };
+  step.gave.forEach(([name, value], i) => { if (right || !step.used.some((u) => u.text === name)) add("gave" + i, name, value, null); });
+  step.used.forEach((u, i) => add("used" + i, u.text, u.value, u));
+  if (!marks.length) return;
+  marks.sort((a, b) => b.at - a.at);
+  const row = element("div", "line notes");
+  const area = element("span", "text");
+  area.style.position = "relative";
+  const levels = [];  // the leftmost used column of each level
+  let widest = 0;
+  for (const mark of marks) {
+    const label = shorten(mark.value, 44);
+    const end = mark.at + label.length + 3;
+    let level = 0;
+    while (level < levels.length && levels[level] <= end) level++;
+    levels[level] = mark.at;
+    widest = Math.max(widest, end);
+    const under = element("span", "under" + (mark.target?.step ? "" : " plain"));
+    under.style.cssText = `left:${mark.at}ch;width:${mark.name.length}ch`;
+    const stem = element("span", "stem");
+    stem.style.cssText = `left:${mark.at}ch;top:4px;height:${6 + level * 28}px`;
+    const chip = valueChip(mark.value, mark.target, label);
+    chip.style.cssText = `position:absolute;left:${mark.at}ch;top:${9 + level * 28}px;max-width:none`;
+    area.append(under, stem, chip);
+  }
+  area.style.height = `${levels.length * 28 + 12}px`;
+  area.style.minWidth = `${widest}ch`;
+  row.append(element("span", "number"), area);
+  sheet.append(row);
+}
+
+const shorten = (text, limit) => (text.length > limit ? text.slice(0, limit - 1) + "…" : text);
+
+function valueChip(value, source, label = shorten(value, 60)) {
+  if (!source?.step || source.step === current().id) {
+    const chip = element("span", "value", label);
+    chip.title = value;
+    return chip;
+  }
+  const chip = element("button", "value", label);
+  chip.title = `${value}\nShow where this came from`;
+  chip.onclick = () => follow(source.step, chip);
+  return chip;
+}
+
+function drawRest(step) {
+  const list = $("said");
+  list.replaceChildren();
+  const item = (chip, ...words) => {
+    const line = element("li");
+    const p = element("p");
+    p.append(...words);
+    line.append(chip, p);
+    list.append(line);
+  };
+  step.gave.forEach(([name, value], i) => {
+    if (placed.has("gave" + i) || name === "test" || step.used.some((u) => u.text === name && u.value === value)) return;
+    const words = { returned: "is what it returned", raised: "was raised here", yielded: "is what it handed out" }[name];
+    item(valueChip(value, null), ...(words ? [words] : ["is the new ", element("code", "", name)]));
+  });
+  step.used.forEach((u, i) => {
+    const via = u.via.length ? ` It was handed on through ${u.via.slice(0, 3).join(", ")}.` : "";
+    if (placed.has("used" + i) && !via) return;
+    item(valueChip(u.value, u), "is ", element("code", "", shorten(u.text, 60)), "." + via + (u.note && !u.step ? ` (${u.note})` : ""));
+  });
+  if (step.because && step.because.value === "called") {
+    item(valueChip("called", step.because), "from there: ", element("code", "", shorten(step.because.text, 70)), ".");
+  } else if (step.because) {
+    const chip = valueChip(step.because.value, step.because);
+    item(chip, "is what ", element("code", "", shorten(step.because.text, 70)), " was, so this line ran.");
+  }
+}
+
+// ---- the host -------------------------------------------------------------
+// The page runs in a frame inside Claude or another app and talks to it with
+// JSON-RPC messages, as the MCP Apps extension describes.
+
+const waiting = new Map();
+let lastId = 0;
+
+function send(message) { parent.postMessage({ jsonrpc: "2.0", ...message }, "*"); }
+
+function ask(method, params) {
+  return new Promise((resolve, reject) => {
+    waiting.set(++lastId, { resolve, reject });
+    send({ id: lastId, method, params });
+  });
+}
+
+/** Go to a step. If it isn't part of this trail, ask the server for it. */
+async function follow(id, chip) {
+  if (steps.has(id)) return go(id);
+  chip.disabled = true;
+  try {
+    const result = await ask("tools/call", { name: "why", arguments: { run: data.run, step: id } });
+    if (result.isError || !result.structuredContent?.steps) throw new Error();
+    for (const step of result.structuredContent.steps) if (!steps.has(step.id)) { steps.set(step.id, step); data.steps.push(step); }
+    go(id);
+  } catch {
+    chip.disabled = false;
+    $("hint").textContent = `Step ${id} isn't in this view. Ask: why did step #${id} of ${data.run} happen?`;
+  }
+}
+
+function useTheme(theme) {
+  document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+}
+
+let reported = 0;
+function report() {
+  requestAnimationFrame(() => {
+    const height = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if (height !== reported) send({ method: "ui/notifications/size-changed", params: { width: innerWidth, height } });
+    reported = height;
+  });
+}
+
+addEventListener("message", ({ source, data: message }) => {
+  if (source !== parent || message?.jsonrpc !== "2.0") return;
+  if (message.id !== undefined && !message.method) {
+    const call = waiting.get(message.id);
+    waiting.delete(message.id);
+    if (message.error) call?.reject(new Error(message.error.message)); else call?.resolve(message.result);
+  } else if (message.method === "ui/notifications/tool-result") {
+    const result = message.params?.structuredContent;
+    if (result?.steps?.length) show(result);
+    else { $("app").hidden = true; report(); }
+  } else if (message.method === "ui/notifications/host-context-changed") {
+    if (message.params?.theme) useTheme(message.params.theme);
+  } else if (message.method === "ui/resource-teardown") {
+    send({ id: message.id, result: {} });
+  } else if (message.id !== undefined) {
+    send({ id: message.id, error: { code: -32601, message: "Unknown method" } });
+  }
+});
+addEventListener("keydown", (e) => {
+  if (!data || e.target.closest?.("#sheet")) return;
+  if (e.key === "ArrowLeft" && !$("back").disabled) $("back").click();
+  if (e.key === "ArrowRight" && !$("return").disabled) $("return").click();
+});
+new ResizeObserver(() => data && drawProfile()).observe($("profile"));
+
+useTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+if (parent !== window)
+  ask("ui/initialize", { protocolVersion: "2026-01-26", appInfo: { name: "backtrail", version: "1.0.0" }, appCapabilities: { availableDisplayModes: ["inline"] } })
+    .then((result) => {
+      if (result?.hostContext?.theme) useTheme(result.hostContext.theme);
+      send({ method: "ui/notifications/initialized" });
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
