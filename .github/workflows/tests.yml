@@ -24,8 +24,9 @@ jobs:
 
   # The recorder runs inside the project it records, so it must also work in older Pythons.
   recorder:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.8", "3.9", "3.10"]
     steps:
