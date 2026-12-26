@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "backtrail"
+version = "0.1.0"
+description = "An MCP server that records a Python program, so an AI can ask why a value is wrong and follow it back to the cause"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "backtrail/ui/OFL.txt"]
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.4,<3"]
+keywords = ["mcp", "debugging", "python", "time-travel-debugging", "ai-agents"]
+
+[project.scripts]
+backtrail = "backtrail.server:main"
+
+[project.urls]
+Homepage = "https://github.com/anshumann7773/backtrail-mcp"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backtrail"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+anyio_mode = "auto"
+
+[tool.ruff]
+line-length = 160
+extend-exclude = ["tests/programs", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4"]
+ignore = ["B905", "SIM108"]
+
+# The recorder runs inside the debugged project, which may use an older Python.
+[tool.ruff.lint.per-file-ignores]
+"backtrail/recorder/*" = ["UP", "SIM105", "E743"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["docs", "bench", "results", ".github"]

@@ -1,0 +1,7 @@
+__pycache__/
+*.db
+.venv/
+dist/
+.pytest_cache/
+.ruff_cache/
+bench/swebench_verified.json
