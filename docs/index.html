@@ -85,7 +85,7 @@ footer { padding: 60px 0 44px; color: var(--soft); font-size: 16px; }
     <button role="tab" data-name="astropy" aria-selected="false">A bug in Astropy</button>
   </div>
   <p id="story"></p>
-  <iframe id="trail" src="trail.html" title="The trail of the recorded program"></iframe>
+  <iframe id="trail" title="The trail of the recorded program"></iframe>
 
   <section>
     <h2>What an MCP server is</h2>
@@ -172,6 +172,7 @@ addEventListener("message", async ({ source, data: m }) => {
 dark.addEventListener("change", () => post({ method: "ui/notifications/host-context-changed", params: { theme: theme() } }));
 for (const tab of tabs) tab.onclick = () => show(tab.dataset.name);
 document.getElementById("story").textContent = STORIES.bakery;
+frame.src = "trail.html"; // only now, because its first message comes as soon as it has loaded
 
 // Contour lines of a hill in the corner.
 const lines = document.getElementById("contours");
