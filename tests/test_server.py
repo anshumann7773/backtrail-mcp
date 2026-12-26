@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 from mcp import Client, StdioServerParameters
 
+from backtrail.runs import understand
 from backtrail.server import TRAIL_PAGE, mcp, runs
 
 BAKERY = Path(__file__).parent.parent / "examples" / "bakery"
@@ -73,6 +74,8 @@ async def test_every_question(client):
         ("record", {"command": "missing.py", "project": str(BAKERY)}, "no file missing.py"),
         ("record", {"command": "pytest", "project": "somewhere"}, "full path"),
         ("record", {"command": "python -c 'print(1)'", "project": str(BAKERY)}, "Put the code in a file"),
+        ("record", {"command": "pytest 'tests", "project": str(BAKERY)}, "No closing quotation"),
+        ("record", {"command": "python -m", "project": str(BAKERY)}, "Say which"),
         ("why", {"run": "run-99"}, "no recording"),
         ("why", {"run": "../../etc/passwd"}, "no recording"),
     ],
@@ -80,6 +83,12 @@ async def test_every_question(client):
 async def test_mistakes_get_a_helpful_answer(client, tool, arguments, words):
     result = await client.call_tool(tool, arguments)
     assert result.is_error and words in result.content[0].text
+
+
+def test_options_of_python_are_not_the_script(tmp_path):
+    (tmp_path / "app.py").touch()
+    for options in ("-u", "-W ignore", "-Wignore", "-X dev", "-u -X dev -W error"):
+        assert understand(f"python {options} app.py -W 3", tmp_path, None)[1] == ["app.py", "-W", "3"]
 
 
 async def test_a_python_without_pytest(client, tmp_path):

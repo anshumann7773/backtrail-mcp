@@ -145,7 +145,10 @@ def _stop(process) -> None:
 
 def understand(command: str, folder: Path, python: str | None) -> tuple[str, list[str]]:
     """Split "python -m pytest tests" into an interpreter and its arguments."""
-    words = shlex.split(command)
+    try:
+        words = shlex.split(command)
+    except ValueError as error:
+        raise Unanswerable(f"The command is not readable: {error}.") from None
     if words[:2] in (["uv", "run"], ["poetry", "run"]):
         words = words[2:]
     if not words:
@@ -157,12 +160,12 @@ def understand(command: str, folder: Path, python: str | None) -> tuple[str, lis
         while words and words[0].startswith("-") and words[0] != "-m":
             if words[0] == "-c":
                 raise Unanswerable("python -c can't be recorded. Put the code in a file and record that.")
-            words = words[1:]  # -u, -B and the like
+            words = words[2 if words[0] in ("-W", "-X") else 1 :]  # -u, -B, -W ignore and the like
     elif first in ("pytest", "py.test"):
         words = ["-m", "pytest", *words[1:]]
     elif not words[0].endswith(".py"):
         raise Unanswerable(f"Only Python programs can be recorded, and {words[0]!r} is not one. Use pytest ..., python -m ... or script.py.")
-    if not words:
+    if not words or words == ["-m"]:
         raise Unanswerable("Say which script or module to run, for example: python app.py")
     if words[0] != "-m" and not (folder / words[0]).is_file():
         raise Unanswerable(f"There is no file {words[0]} in {folder}.")
