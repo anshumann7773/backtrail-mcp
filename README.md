@@ -166,6 +166,6 @@ python site/build.py   # rebuilds the demo page
 
 The tests run on Python 3.11 to 3.14, and the recorder also on 3.8 to 3.10. They compare a recorded program with the same program running alone: output, exit code and traceback must be equal.
 
-I built this project with the help of an AI coding assistant.
+Built with help from AI tools.
 
 MIT licence. The font Overpass is under the [SIL Open Font License](backtrail/ui/OFL.txt), and the code in the pictures belongs to [Astropy](https://github.com/astropy/astropy) and [Sphinx](https://github.com/sphinx-doc/sphinx) (both BSD).
